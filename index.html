@@ -1,169 +1,222 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSC PAY Service - Interested VLE Form</title>
+  <title>CSC Chhattisgarh Portal</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #f4f6f9; padding: 20px; }
-    .card { max-width: 480px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-    h2 { margin-top: 0; color: #1f4e78; font-size: 20px; text-align: center; }
-    label { display: block; margin-top: 12px; font-weight: bold; font-size: 13px; }
-    select, input { width: 100%; padding: 9px; margin-top: 4px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
-    button { width: 100%; margin-top: 18px; padding: 11px; background: #1f4e78; color: #fff; border: none; border-radius: 5px; font-size: 15px; cursor: pointer; }
-    button:disabled { background: #999; }
-    .msg { margin-top: 12px; font-size: 13px; text-align: center; }
-    .err { color: #d32f2f; }
-    .ok { color: #2e7d32; }
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #0f4c81;
+      --primary-dark: #093357;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dbe3ee;
+      --ok: #15803d;
+      --err: #b91c1c;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .container { max-width: 780px; margin: 0 auto; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; box-shadow: 0 6px 24px rgba(15, 76, 129, 0.06); }
+    h1 { margin: 0 0 6px; font-size: 22px; color: var(--primary); }
+    .sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    input, textarea, select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 14px; background: #fff;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .full { grid-column: 1 / -1; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    button {
+      border: 0; border-radius: 9px; padding: 11px 16px; font-size: 14px; font-weight: 600;
+      cursor: pointer; background: var(--primary); color: #fff;
+    }
+    button.secondary { background: #e2e8f0; color: var(--text); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status { margin-top: 14px; padding: 12px 14px; border-radius: 9px; font-size: 14px; display: none; }
+    .status.ok { display: block; background: #dcfce7; color: var(--ok); }
+    .status.err { display: block; background: #fee2e2; color: var(--err); }
+    .meta { margin-top: 12px; font-size: 12px; color: var(--muted); word-break: break-all; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h2>CSC PAY Service Registration</h2>
-    <p id="status" class="msg">Loading master data...</p>
+  <div class="container">
+    <div class="card">
+      <h1>CSC Chhattisgarh Submission Portal</h1>
+      <p class="sub">डेटा दर्ज करें — GPS location, duplicate check और Drive upload समर्थित।</p>
 
-    <form id="vleForm">
-      <label>Area Type</label>
-      <select id="areaType" required disabled><option value="">-- Select Area Type --</option></select>
+      <form id="portalForm">
+        <div class="grid">
+          <div>
+            <label for="cscId">CSC ID *</label>
+            <input id="cscId" name="cscId" required placeholder="उदा. 5421XXXXXXXX" />
+          </div>
+          <div>
+            <label for="vleName">VLE Name *</label>
+            <input id="vleName" name="vleName" required placeholder="VLE का पूरा नाम" />
+          </div>
+          <div>
+            <label for="mobile">Mobile Number *</label>
+            <input id="mobile" name="mobile" type="tel" maxlength="10" required placeholder="10 अंकों का नंबर" />
+          </div>
+          <div>
+            <label for="email">Email ID</label>
+            <input id="email" name="email" type="email" placeholder="example@csc.gov.in" />
+          </div>
+          <div>
+            <label for="district">District *</label>
+            <input id="district" name="district" required placeholder="उदा. Raipur" />
+          </div>
+          <div>
+            <label for="blockGp">Block / Gram Panchayat *</label>
+            <input id="blockGp" name="blockGp" required placeholder="Block / GP नाम" />
+          </div>
+          <div>
+            <label for="latitude">Latitude</label>
+            <input id="latitude" name="latitude" readonly />
+          </div>
+          <div>
+            <label for="longitude">Longitude</label>
+            <input id="longitude" name="longitude" readonly />
+          </div>
+          <div class="full">
+            <label for="address">Shop / Location Address</label>
+            <textarea id="address" name="address" placeholder="पूरा पता दर्ज करें"></textarea>
+          </div>
+          <div class="full">
+            <label for="mediaFile">Photo / Video (Optional)</label>
+            <input id="mediaFile" name="mediaFile" type="file" accept="image/*,video/*" />
+          </div>
+          <div class="full">
+            <label for="remark">Remark</label>
+            <input id="remark" name="remark" placeholder="कोई अतिरिक्त टिप्पणी" />
+          </div>
+        </div>
 
-      <label>District</label>
-      <select id="district" required disabled><option value="">-- Select District --</option></select>
+        <div class="actions">
+          <button type="submit" id="submitBtn">Submit Data</button>
+          <button type="button" class="secondary" id="gpsBtn">Capture GPS</button>
+          <button type="button" class="secondary" id="pingBtn">Test API</button>
+        </div>
+      </form>
 
-      <label>Block</label>
-      <select id="block" required disabled><option value="">-- Select Block --</option></select>
-
-      <label id="lbLabel">Grampanchayat / City</label>
-      <select id="lb" required disabled><option value="">-- Select --</option></select>
-
-      <label id="unitLabel">Village / Ward</label>
-      <select id="unit" required disabled><option value="">-- Select --</option></select>
-
-      <label>CSC ID (12 digits)</label>
-      <input type="text" id="cscId" maxlength="12" placeholder="Enter 12-digit CSC ID" required />
-      <div id="cscErr" class="err" style="font-size:12px;"></div>
-
-      <button type="submit" id="submitBtn" disabled>Submit</button>
-    </form>
-    <p id="result" class="msg"></p>
+      <div id="statusBox" class="status"></div>
+      <div class="meta">Endpoint: https://script.google.com/macros/s/AKfycbxYZMsUQnAgSq887uYn_SMhuJLnMIaNpDNWNxaw1sMN8sGIuoyJRZTxqqHyJHGo85KQhA/exec</div>
+    </div>
   </div>
 
-<script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYZMsUQnAgSq887uYn_SMhuJLnMIaNpDNWNxaw1sMN8sGIuoyJRZTxqqHyJHGo85KQhA/exec";
-let masterData = [];
+  <script>
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxYZMsUQnAgSq887uYn_SMhuJLnMIaNpDNWNxaw1sMN8sGIuoyJRZTxqqHyJHGo85KQhA/exec';
 
-const $ = id => document.getElementById(id);
+    const form = document.getElementById('portalForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const gpsBtn = document.getElementById('gpsBtn');
+    const pingBtn = document.getElementById('pingBtn');
+    const statusBox = document.getElementById('statusBox');
 
-function uniqueOptions(rows, codeIdx, nameIdx) {
-  const map = new Map();
-  rows.forEach(r => {
-    const key = r[codeIdx] || r[nameIdx];
-    if (key && !map.has(key)) map.set(key, { code: r[codeIdx], name: r[nameIdx] });
-  });
-  return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
-}
-
-function fillSelect(el, items, placeholder) {
-  el.innerHTML = `<option value="">${placeholder}</option>`;
-  items.forEach(it => {
-    const opt = document.createElement("option");
-    opt.value = it.code || it.name;
-    opt.textContent = it.name;
-    opt.dataset.name = it.name;
-    el.appendChild(opt);
-  });
-  el.disabled = items.length === 0;
-}
-
-fetch(SCRIPT_URL)
-  .then(r => r.json())
-  .then(res => {
-    masterData = res.data || [];
-    const areas = [...new Set(masterData.map(r => r[0]))].sort().map(a => ({ code: a, name: a }));
-    fillSelect($("areaType"), areas, "-- Select Area Type --");
-    $("status").textContent = "";
-    $("submitBtn").disabled = false;
-  })
-  .catch(() => {
-    $("status").className = "msg err";
-    $("status").textContent = "Data load failed. Check Apps Script URL.";
-  });
-
-$("areaType").onchange = () => {
-  const area = $("areaType").value;
-  $("lbLabel").textContent = area === "Urban" ? "City / ULB Name" : "Grampanchayat Name";
-  $("unitLabel").textContent = area === "Urban" ? "Ward Name & Number" : "Village Name";
-  const rows = masterData.filter(r => r[0] === area);
-  fillSelect($("district"), uniqueOptions(rows, 2, 1), "-- Select District --");
-  fillSelect($("block"), [], "-- Select Block --");
-  fillSelect($("lb"), [], "-- Select --");
-  fillSelect($("unit"), [], "-- Select --");
-};
-
-$("district").onchange = () => {
-  const area = $("areaType").value, dist = $("district").value;
-  const rows = masterData.filter(r => r[0] === area && r[2] === dist);
-  fillSelect($("block"), uniqueOptions(rows, 4, 3), "-- Select Block --");
-  fillSelect($("lb"), [], "-- Select --");
-  fillSelect($("unit"), [], "-- Select --");
-};
-
-$("block").onchange = () => {
-  const area = $("areaType").value, dist = $("district").value, blk = $("block").value;
-  const rows = masterData.filter(r => r[0] === area && r[2] === dist && r[4] === blk);
-  fillSelect($("lb"), uniqueOptions(rows, 6, 5), "-- Select --");
-  fillSelect($("unit"), [], "-- Select --");
-};
-
-$("lb").onchange = () => {
-  const area = $("areaType").value, dist = $("district").value, blk = $("block").value, lb = $("lb").value;
-  const rows = masterData.filter(r => r[0] === area && r[2] === dist && r[4] === blk && r[6] === lb);
-  fillSelect($("unit"), uniqueOptions(rows, 8, 7), "-- Select --");
-};
-
-$("vleForm").onsubmit = async (e) => {
-  e.preventDefault();
-  const cscId = $("cscId").value.trim();
-  $("cscErr").textContent = "";
-  if (!/^\d{12}$/.test(cscId)) {
-    $("cscErr").textContent = "Kripya sahi 12-digit CSC ID daalein.";
-    return;
-  }
-
-  const getTxt = id => $(id).selectedOptions[0]?.dataset.name || "";
-  const payload = {
-    cscId,
-    areaType: $("areaType").value,
-    districtCode: $("district").value, districtName: getTxt("district"),
-    blockCode: $("block").value, blockName: getTxt("block"),
-    lbCode: $("lb").value, lbName: getTxt("lb"),
-    unitCode: $("unit").value, unitName: getTxt("unit")
-  };
-
-  $("submitBtn").disabled = true;
-  $("result").className = "msg";
-  $("result").textContent = "Saving...";
-
-  try {
-    const res = await fetch(SCRIPT_URL, {
-      method: "POST",
-      body: JSON.stringify(payload)
-    }).then(r => r.json());
-
-    if (res.status === "ok") {
-      $("result").className = "msg ok";
-      $("result").textContent = "Details saved successfully!";
-      $("cscId").value = "";
-    } else {
-      $("result").className = "msg err";
-      $("result").textContent = res.message || "Error saving data.";
+    function showStatus(type, msg) {
+      statusBox.className = 'status ' + type;
+      statusBox.innerHTML = msg;
     }
-  } catch (err) {
-    $("result").className = "msg err";
-    $("result").textContent = "Network error. Dobara try karein.";
-  } finally {
-    $("submitBtn").disabled = false;
-  }
-};
-</script>
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    gpsBtn.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        showStatus('err', 'इस ब्राउज़र में GPS समर्थित नहीं है।');
+        return;
+      }
+      gpsBtn.disabled = true;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          document.getElementById('latitude').value = pos.coords.latitude.toFixed(6);
+          document.getElementById('longitude').value = pos.coords.longitude.toFixed(6);
+          showStatus('ok', 'GPS Location कैप्चर हो गई है।');
+          gpsBtn.disabled = false;
+        },
+        (err) => {
+          showStatus('err', 'GPS Error: ' + err.message);
+          gpsBtn.disabled = false;
+        },
+        { enableHighAccuracy: true, timeout: 15000 }
+      );
+    });
+
+    pingBtn.addEventListener('click', async () => {
+      try {
+        const res = await fetch(WEB_APP_URL + '?action=ping');
+        const data = await res.json();
+        showStatus('ok', 'API Connected: ' + (data.message || 'OK'));
+      } catch (err) {
+        showStatus('err', 'API Check failed: ' + err.message);
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      showStatus('ok', 'डेटा भेजा जा रहा है...');
+
+      try {
+        const fileInput = document.getElementById('mediaFile');
+        let mediaBase64 = '', mediaName = '', mediaMime = '';
+
+        if (fileInput.files && fileInput.files[0]) {
+          const file = fileInput.files[0];
+          mediaName = file.name;
+          mediaMime = file.type || 'application/octet-stream';
+          mediaBase64 = await fileToBase64(file);
+        }
+
+        const payload = {
+          action: 'submit',
+          cscId: document.getElementById('cscId').value.trim(),
+          vleName: document.getElementById('vleName').value.trim(),
+          mobile: document.getElementById('mobile').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          district: document.getElementById('district').value.trim(),
+          blockGp: document.getElementById('blockGp').value.trim(),
+          latitude: document.getElementById('latitude').value.trim(),
+          longitude: document.getElementById('longitude').value.trim(),
+          address: document.getElementById('address').value.trim(),
+          remark: document.getElementById('remark').value.trim(),
+          mediaBase64,
+          mediaName,
+          mediaMime
+        };
+
+        // Apps Script Web App POST with text/plain avoids preflight CORS failures
+        const res = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await res.json();
+        if (result.status === 'ok') {
+          const linkHtml = result.mediaUrl ? ` <a href="${result.mediaUrl}" target="_blank">File Link</a>` : '';
+          showStatus('ok', (result.message || 'Submitted!') + linkHtml);
+          form.reset();
+        } else {
+          showStatus('err', result.message || 'Submission failed.');
+        }
+      } catch (err) {
+        showStatus('err', 'Error: ' + err.message);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>
